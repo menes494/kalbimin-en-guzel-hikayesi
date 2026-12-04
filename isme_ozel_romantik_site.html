@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160510">
+<title>İsme Özel ❤️</title>
+<style>
+:root{--pink:#ff4f91;--rose:#ff9cbd;--bg:#10050e;--panel:#21101d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff4f8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 50% 0,#4b1232 0,#1a0716 42%,#09040a 100%);overflow-x:hidden}
+header{text-align:center;padding:42px 18px 22px}h1{font-size:clamp(2rem,7vw,4rem);margin:0;color:#ff8db6;text-shadow:0 0 20px #ff267b}header p{color:#ffd4e2;margin:8px 0}
+main{width:min(920px,92%);margin:auto}.panel{background:#1b0d19dd;border:1px solid #a52b60;border-radius:24px;padding:24px;box-shadow:0 0 35px #9b1c5533;margin:18px 0}
+label{display:block;margin-bottom:9px;color:#ffc5d9;font-weight:650}input,button{font:inherit;border-radius:14px;padding:13px 15px}input{width:100%;background:#0e0710;border:1px solid #9b3b65;color:white;outline:none}input:focus{border-color:#ff78aa;box-shadow:0 0 0 3px #ff4f9122}
+button{border:0;background:linear-gradient(135deg,#ff4f91,#c51b68);color:white;font-weight:750;cursor:pointer}button:hover{filter:brightness(1.12)}.searchrow{display:grid;grid-template-columns:1fr auto;gap:10px}
+#names{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.name{background:#351629;border:1px solid #74304f;color:#ffe3ed;padding:8px 12px;border-radius:999px;cursor:pointer}.name:hover,.name.active{background:#a51d5a}
+.result{text-align:center;padding:28px 12px}.big{font-size:clamp(2.3rem,9vw,4.5rem);color:#ff8db6;text-shadow:0 0 22px #ff267b;margin:8px}.heart{font-size:2rem;animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.2)}}
+.note{font-family:Georgia,serif;font-size:1.2rem;line-height:1.7;color:#ffe1eb;max-width:620px;margin:18px auto}.muted{color:#cdaaba;font-size:.9rem}footer{text-align:center;padding:28px;color:#cdaaba}
+@media(max-width:540px){
+  header{padding:30px 14px 14px}
+  .panel{padding:17px;border-radius:19px}
+  .searchrow{grid-template-columns:1fr}
+  .searchrow button{width:100%}
+  .name{font-size:.92rem;padding:8px 11px}
+  .note{font-size:1.08rem;line-height:1.6}
+  #surprise{width:100%;min-height:48px}
+}
+</style>
+</head>
+<body>
+<header><h1>İsme Özel ❤️</h1><p>Bir isim seç, ona özel tatlı bir mesaj oluştur.</p></header>
+<main>
+<section class="panel">
+<label for="search">Türk kız isimleri arasında ara</label>
+<div class="searchrow"><input id="search" placeholder="Örn. Cemre, Sofia, Aiko..." autocomplete="off"><button id="random">Rastgele isim</button></div>
+<div id="names" aria-label="İsim önerileri"></div>
+<p class="muted">Listede olmayan Türkçe bir ismi de kutuya kendin yazabilirsin.</p>
+</section>
+<section class="panel result">
+<div class="heart">♡</div>
+<div class="muted">Bu sayfa özel olarak</div>
+<div class="big" id="chosen">Cemre</div>
+<div class="note" id="message">Bazı isimler bir kelimeden fazlasıdır; duyunca insanın yüzünde güzel bir tebessüm bırakır. Senin ismin de öyle. ❤️</div>
+<button id="surprise">Bir sürpriz daha ✨</button>
+<p class="muted" id="extra"></p>
+</section>
+</main>
+<footer>Sevgiyle hazırlandı • İsmini seç, mesajını paylaş ❤️</footer>
+<script>
+const names = [
+"Ada","Aden","Ahu","Akasya","Alara","Alya","Asel","Aslı","Aslıhan","Aybike","Ayça","Aydan","Aylin","Aysel","Aysima","Azra",
+"Başak","Bahar","Bade","Belinay","Bengü","Beren","Berfin","Beril","Berna","Beste","Beyza","Bilge","Burcu","Cansu","Cemre",
+"Ceren","Çağla","Çiçek","Damla","Defne","Derya","Dicle","Dilara","Duru","Ece","Ecrin","Ela","Elif","Elvan","Emel","Esila",
+"Esin","Esma","Eylül","Ezgi","Fatma","Feyza","Fidan","Gizem","Gökçe","Gözde","Gül","Gülay","Gülce","Gülden","Gülnaz",
+"Gülşah","Hale","Hande","Hazal","Helin","Hülya","Irmak","Işıl","İlayda","İrem","Kader","Kardelen","Kübra","Lale","Leyla",
+"Melike","Melis","Merve","Mihriban","Miray","Nehir","Naz","Nazlı","Nisa","Nur","Nuran","Nurgül","Nursel","Özge","Özlem",
+"Pelin","Pınar","Rabia","Rüya","Seda","Selin","Selen","Serap","Sevgi","Sevim","Sıla","Songül","Su","Sude","Şebnem",
+"Şeyma","Şirin","Tuana","Tuğba","Türkan","Yağmur","Yaren","Yasemin","Yıldız","Zehra","Zeynep"
+];
+const search=document.querySelector('#search'), namesBox=document.querySelector('#names'), chosen=document.querySelector('#chosen'), message=document.querySelector('#message'), extra=document.querySelector('#extra');
+const messages=[
+"İsminin güzelliği, onu duyunca oluşan tebessümde saklı. İyi ki varsın. ❤️",
+"Bazı insanlar günün en sıradan anını bile güzelleştirir. Sen de onlardan birisin. 🌷",
+"Bu küçük not sana kocaman bir gülümseme getirsin. Çünkü gülümsemek sana çok yakışır. 💗",
+"Her güzel hikâye küçük bir kelimeyle başlar. Bu sayfanın en güzel kelimesi senin ismin. ✨",
+"Belki bu sadece küçük bir ekran, ama dileğim yüzünde kocaman bir gülümseme bırakması. 💞",
+"Bir ismi güzel yapan harfleri değil, o ismi taşıyan kişinin kalbidir. 🌹",
+"Bugün kendine güzel davranmayı unutma. Çünkü güzel şeyleri hak ediyorsun. 💖",
+"Senin için seçilmiş küçücük bir mesaj: iyi ki varsın. ⭐",
+"Dünyada milyonlarca isim var ama şu an bu sayfada en özel olan seninkisi. 💘",
+"Umarım günün, en sevdiğin şarkı kadar güzel geçer. 🎶"
+];
+function pick(n){chosen.textContent=n;search.value=n;document.querySelectorAll('.name').forEach(b=>b.classList.toggle('active',b.textContent===n));message.textContent=`${n}, ${messages[Math.floor(Math.random()*messages.length)]}`;extra.textContent='';}
+function render(){let q=search.value.trim().toLocaleLowerCase('tr');namesBox.innerHTML='';names.filter(n=>n.toLocaleLowerCase('tr').includes(q)).slice(0,70).forEach(n=>{let b=document.createElement('button');b.className='name';b.textContent=n;b.onclick=()=>pick(n);namesBox.append(b)});}
+search.addEventListener('input',()=>{render();if(search.value.trim())chosen.textContent=search.value.trim();});
+search.addEventListener('change',()=>{if(search.value.trim())pick(search.value.trim())});
+document.querySelector('#random').onclick=()=>pick(names[Math.floor(Math.random()*names.length)]);
+document.querySelector('#surprise').onclick=()=>{
+  let next=messages[Math.floor(Math.random()*messages.length)];
+  message.textContent=`${chosen.textContent}, ${next}`;
+  extra.textContent='♡ Sürprizin: Bugün gülümsemek için güzel bir sebebin olsun! ♡';
+  document.querySelector('.heart').textContent='💗';
+  setTimeout(()=>document.querySelector('.heart').textContent='♡',1200);
+};
+render();pick('Cemre');
+</script>
+</body></html>
